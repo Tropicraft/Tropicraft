@@ -797,7 +797,17 @@ public class TropicraftItems {
                     .save(prov))
             .register();
 
-    public static final ItemEntry<ExplodingCoconutItem> EXPLODING_COCONUT = REGISTRATE.item("exploding_coconut", ExplodingCoconutItem::new).register();
+    public static final ItemEntry<ExplodingCoconutItem> EXPLODING_COCONUT = REGISTRATE.item("exploding_coconut", ExplodingCoconutItem::new)
+            .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(prov.itemLookup(), RecipeCategory.MISC, ctx.get())
+                    .pattern(" G ")
+                    .pattern("GCG")
+                    .pattern(" G ")
+                    .define('G', Items.GUNPOWDER)
+                    .define('C', TropicraftBlocks.COCONUT.get())
+                    .group(Tropicraft.ID + ":exploding_coconut")
+                    .unlockedBy("has_coconut", prov.has(TropicraftBlocks.COCONUT.get()))
+                    .save(prov))
+            .register();
 
     public static final ItemEntry<Item> FISHING_NET = simpleItem("fishing_net")
             .properties(p -> p.stacksTo(1))
