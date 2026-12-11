@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "tropicraft:exploding_coconut",
+  "key": {
+    "C": "tropicraft:coconut",
+    "G": "minecraft:gunpowder"
+  },
+  "pattern": [
+    " G ",
+    "GCG",
+    " G "
+  ],
+  "result": {
+    "id": "tropicraft:exploding_coconut"
+  }
+}
