@@ -352,10 +352,9 @@ public class TropicraftBlocks {
                         .block(flower.getId(), p -> new TropicsFlowerBlock(flower, flower.getEffect(), flower.getEffectDuration(), flower.getShape(), p))
                         .initialProperties(() -> Blocks.POPPY)
                         .tag(flower.getTags())
-                        .tag(BlockItemTags.FLOWERS.block())
+                        .tag(BlockItemTags.FLOWERS)
                         .blockstate(() -> Models::generateFlower)
                         .item()
-                        .tag(BlockItemTags.FLOWERS.item())
                         .model(() -> (ctx, prov) ->
                                 prov.generateFlatItem(ctx.get(), prov.modBlockTexture("flower/" + ctx.getName()))
                         )
@@ -371,7 +370,8 @@ public class TropicraftBlocks {
 
     public static final BlockEntry<BlockTropicraftSand> PURIFIED_SAND = REGISTRATE.block("purified_sand", BlockTropicraftSand::new)
             .initialProperties(() -> Blocks.SAND)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .blockstate(() -> Models::generatePurifiedSand)
             .item()
             .tag(ItemTags.SAND)
@@ -386,7 +386,8 @@ public class TropicraftBlocks {
             .initialProperties(() -> Blocks.SAND)
             .properties(p -> p.mapColor(MapColor.STONE).strength(0.8f).requiresCorrectToolForDrops())
             .blockstate(() -> Models::generateAllRotationVariantBlock)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .recipe((ctx, prov) -> ShapedRecipeBuilder.shaped(prov.itemLookup(), RecipeCategory.BUILDING_BLOCKS, ctx.get())
                     .pattern("XX").pattern("XX")
                     .define('X', PURIFIED_SAND.get())
@@ -401,9 +402,9 @@ public class TropicraftBlocks {
             .initialProperties(() -> Blocks.SAND)
             .properties(p -> p.mapColor(MapColor.COLOR_PINK))
             .blockstate(() -> Models::generateAllRotationVariantBlock)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .item()
-            .tag(ItemTags.SAND)
             .build()
             .register();
 
@@ -411,9 +412,9 @@ public class TropicraftBlocks {
             .initialProperties(() -> Blocks.SAND)
             .properties(p -> p.mapColor(MapColor.COLOR_GREEN))
             .blockstate(() -> Models::generateAllRotationVariantBlock)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .item()
-            .tag(ItemTags.SAND)
             .build()
             .register();
 
@@ -421,25 +422,26 @@ public class TropicraftBlocks {
             .initialProperties(() -> Blocks.SAND)
             .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY))
             .blockstate(() -> Models::generateAllRotationVariantBlock)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .item()
-            .tag(ItemTags.SAND)
             .build()
             .register();
 
     public static final BlockEntry<BlockTropicraftSand> MINERAL_SAND = REGISTRATE.block("mineral_sand", BlockTropicraftSand::new)
             .initialProperties(() -> Blocks.SAND)
             .blockstate(() -> Models::generateAllRotationVariantBlock)
-            .tag(BlockTags.SAND, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
+            .tag(BlockItemTags.SAND)
+            .tag(BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES)
             .item()
-            .tag(ItemTags.SAND)
             .build()
             .register();
 
     public static final BlockEntry<MudBlock> MUD = REGISTRATE.block("mud", MudBlock::new)
             .initialProperties(() -> Blocks.DIRT)
             .properties(p -> p.speedFactor(0.5f).isValidSpawn((s, w, pa, e) -> true).isRedstoneConductor((s, w, pa) -> true).isViewBlocking((s, w, pa) -> true).isSuffocating((s, w, pa) -> true))
-            .tag(TropicraftTags.Blocks.MUD, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES, BlockTags.SUPPORTS_BAMBOO, BlockTags.MUD, BlockTags.SUPPORT_OVERRIDE_SNOW_LAYER)
+            .tag(BlockItemTags.MUD)
+            .tag(TropicraftTags.Blocks.MUD, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES, BlockTags.SUPPORTS_BAMBOO, BlockTags.SUPPORT_OVERRIDE_SNOW_LAYER)
             .blockstate(() -> Models::generateMud)
             .simpleItem()
             .register();
@@ -461,7 +463,8 @@ public class TropicraftBlocks {
                                     )
                             )
             )))
-            .tag(TropicraftTags.Blocks.MUD, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES, BlockTags.SUPPORTS_BAMBOO, BlockTags.MUD, BlockTags.SUPPORT_OVERRIDE_SNOW_LAYER)
+            .tag(BlockItemTags.MUD)
+            .tag(TropicraftTags.Blocks.MUD, BlockTags.MINEABLE_WITH_SHOVEL, TropicraftTags.Blocks.CARVER_REPLACEABLES, BlockTags.SUPPORTS_BAMBOO, BlockTags.SUPPORT_OVERRIDE_SNOW_LAYER)
             .blockstate(() -> (ctx, prov) -> prov.createRotatedVariantBlock(ctx.get()))
             .simpleItem()
             .register();
@@ -726,11 +729,10 @@ public class TropicraftBlocks {
 
     public static final BlockEntry<WallBlock> CHUNK_WALL = REGISTRATE.block("chunk_wall", WallBlock::new)
             .initialProperties(CHUNK)
-            .tag(BlockTags.WALLS)
+            .tag(BlockItemTags.WALLS)
             .blockstate(() -> (ctx, prov) -> prov.generateWallBlock(ctx.get(), prov.blockTexture(CHUNK.get())))
             .recipe((ctx, prov) -> prov.wall(DataIngredient.items(CHUNK.get()), RecipeCategory.DECORATIONS, ctx))
             .item()
-            .tag(ItemTags.WALLS)
             .model(() -> (ctx, prov) -> prov.generateWithTemplate(ctx.get(), ModelTemplates.WALL_INVENTORY, new TextureMapping()
                     .put(TextureSlot.WALL, prov.modBlockTexture(CHUNK.getId().getPath()))))
             .build()
@@ -749,7 +751,7 @@ public class TropicraftBlocks {
     public static final BlockEntry<TallFlowerBlock> IRIS = REGISTRATE.block("iris", TallFlowerBlock::new)
             .properties(p -> p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).replaceable().ignitedByLava().pushReaction(PushReaction.DESTROY))
             .loot((loot, block) -> loot.add(block, createSinglePropConditionTable(loot, block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER)))
-            .tag(BlockTags.FLOWERS)
+            .tag(BlockItemTags.FLOWERS)
             .blockstate(() -> Models::generateDoublePlant)
             .recipe((ctx, prov) -> prov.singleItemUnfinished(DataIngredient.items(ctx.get()), RecipeCategory.MISC, () -> Items.DYE.purple(), 1, 4).save(prov, Tropicraft.resourceKey(Registries.RECIPE, name(Items.DYE.purple()))))
             .item()
@@ -1149,11 +1151,9 @@ public class TropicraftBlocks {
     private static BlockBuilder<StairBlock, Registrate> stairs(String name, BlockEntry<? extends Block> block, BlockItemTagId tag) {
         return REGISTRATE.block(name, p -> new StairBlock(block.get().defaultBlockState(), p))
                 .initialProperties(block)
-                .tag(tag.block())
+                .tag(tag)
                 .blockstate(() -> (ctx, prov) -> prov.generateStairsBlock(ctx.get(), prov.blockTexture(block.get())))
-                .item()
-                .tag(tag.item())
-                .build();
+                .simpleItem();
     }
 
     private static BlockBuilder<SlabBlock, Registrate> stoneSlab(String name, BlockEntry<? extends Block> block) {
@@ -1172,18 +1172,17 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, SlabBlock::new)
                 .initialProperties(block)
                 .loot((loot, slab) -> loot.add(slab, loot.createSlabItemTable(slab)))
-                .tag(tag.block())
+                .tag(tag)
                 .blockstate(() -> (ctx, prov) -> Models.generateSlabBlock(ctx, prov, block))
-                .item()
-                .tag(tag.item())
-                .build();
+                .simpleItem();
     }
 
     private static BlockBuilder<ButtonBlock, Registrate> woodButton(String name, BlockEntry<? extends Block> block, String texture) {
         return REGISTRATE.block(name, p -> new ButtonBlock(BlockSetType.OAK, 30, p))
                 .initialProperties(block)
                 .properties(p -> p.noCollision().strength(0.5f).pushReaction(PushReaction.DESTROY))
-                .tag(BlockTags.WOODEN_BUTTONS, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.WOODEN_BUTTONS)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateButtonBlock(ctx.get(), prov.modBlockTexture(texture)))
                 .recipe((ctx, prov) -> prov.buttonBuilder(ctx.get(), Ingredient.of(block.asItem()))
                         .unlockedBy("has_" + prov.safeName(block.get()), prov.has(block.get()))
@@ -1193,7 +1192,6 @@ public class TropicraftBlocks {
                 .model(() -> (ctx, prov) ->
                         prov.generateWithTemplate(ctx.get(), ModelTemplates.BUTTON_INVENTORY, TextureMapping.defaultTexture(prov.modBlockTexture(texture)))
                 )
-                .tag(ItemTags.WOODEN_BUTTONS)
                 .build();
     }
 
@@ -1201,7 +1199,8 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, p -> new PressurePlateBlock(BlockSetType.OAK, p))
                 .initialProperties(block)
                 .properties(p -> p.forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5f).ignitedByLava().pushReaction(PushReaction.DESTROY))
-                .tag(BlockTags.WOODEN_PRESSURE_PLATES, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.WOODEN_PRESSURE_PLATES)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .recipe((ctx, prov) -> prov.pressurePlateBuilder(RecipeCategory.REDSTONE, ctx.get(), Ingredient.of(block.asItem()))
                         .unlockedBy("has_" + prov.safeName(block.get()), prov.has(block.get()))
                         .group("wooden_pressure_plate")
@@ -1259,11 +1258,10 @@ public class TropicraftBlocks {
                     }
                 })
                 .initialProperties(() -> Blocks.OAK_SAPLING)
-                .tag(BlockItemTags.SAPLINGS.block())
+                .tag(BlockItemTags.SAPLINGS)
                 .blockstate(() -> Models::generateSapling)
                 .item()
                 .model(() -> Models::generateFlatBlockItem)
-                .tag(ItemTags.SAPLINGS)
                 .build();
     }
 
@@ -1271,10 +1269,9 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, properties -> normalDecay ? new UntintedParticleLeavesBlock(0.01f, TROPICS_LEAF_PARTICLE, properties) : new TropicraftLeavesBlock(0.01f, TROPICS_LEAF_PARTICLE, properties))
                 .initialProperties(() -> Blocks.OAK_LEAVES)
                 .loot((loot, block) -> loot.add(block, loot.createLeavesDrops(block, sapling.get(), saplingRates)))
-                .tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
-                .item()
-                .tag(ItemTags.LEAVES)
-                .build();
+                .tag(BlockItemTags.LEAVES)
+                .tag(BlockTags.MINEABLE_WITH_HOE)
+                .simpleItem();
     }
 
     private static BlockBuilder<LeavesBlock, Registrate> leaves(String name, boolean normalDecay) {
@@ -1286,10 +1283,9 @@ public class TropicraftBlocks {
                         .add(loot.applyExplosionDecay(block, lootTableItem(Items.STICK)
                                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 2.0f))))
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune(loot), 0.02f, 0.022222223f, 0.025f, 0.033333335f, 0.1f))))))
-                .tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
-                .item()
-                .tag(ItemTags.LEAVES)
-                .build();
+                .tag(BlockItemTags.LEAVES)
+                .tag(BlockTags.MINEABLE_WITH_HOE)
+                .simpleItem();
     }
 
     private static BlockBuilder<UntintedParticleLeavesBlock, Registrate> fruitLeaves(String name, Supplier<SaplingBlock> sapling, Supplier<? extends Item> fruit) {
@@ -1300,10 +1296,9 @@ public class TropicraftBlocks {
                                 .when(hasNoShearsOrSilkTouch(loot))
                                 .add(loot.applyExplosionDecay(block, lootTableItem(fruit.get()))))
                 ))
-                .tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
-                .item()
-                .tag(ItemTags.LEAVES)
-                .build();
+                .tag(BlockItemTags.LEAVES)
+                .tag(BlockTags.MINEABLE_WITH_HOE)
+                .simpleItem();
     }
 
     private static BlockBuilder<RotatedPillarBlock, Registrate> log(String name, MapColor topColor, MapColor sideColor) {
@@ -1314,10 +1309,11 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, p -> strippedLog != null ? new TropicraftLogBlock(p, strippedLog) : new RotatedPillarBlock(p))
                 .initialProperties(() -> Blocks.OAK_LOG)
                 .properties(p -> rotatedPillarProperties(p, topColor, sideColor))
-                .tag(BlockTags.LOGS, BlockItemTags.LOGS_THAT_BURN.block(), BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.LOGS, BlockItemTags.LOGS_THAT_BURN)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateLogBlock(ctx.get()))
                 .item()
-                .tag(ItemTags.LOGS, ItemTags.LOGS_THAT_BURN, TropicraftTags.Items.MANGROVE_LOGS)
+                .tag(TropicraftTags.Items.MANGROVE_LOGS)
                 .build();
     }
 
@@ -1325,11 +1321,10 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, p -> strippedLog != null ? new TropicraftLogBlock(p, strippedLog) : new RotatedPillarBlock(p))
                 .initialProperties(() -> Blocks.OAK_LOG)
                 .properties(p -> rotatedPillarProperties(p, topColor, sideColor))
-                .tag(BlockTags.LOGS, BlockItemTags.LOGS_THAT_BURN.block(), BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.LOGS, BlockItemTags.LOGS_THAT_BURN)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateLogBlock(ctx.get()))
-                .item()
-                .tag(ItemTags.LOGS, ItemTags.LOGS_THAT_BURN)
-                .build();
+                .simpleItem();
     }
 
     private static BlockBuilder<RotatedPillarBlock, Registrate> wood(String name, MapColor color, BlockEntry<? extends RotatedPillarBlock> bark) {
@@ -1339,7 +1334,8 @@ public class TropicraftBlocks {
     private static BlockBuilder<RotatedPillarBlock, Registrate> wood(String name, MapColor color, BlockEntry<? extends RotatedPillarBlock> bark, @Nullable Supplier<? extends RotatedPillarBlock> stripped) {
         return REGISTRATE.block(name, p -> stripped != null ? new TropicraftLogBlock(p, stripped) : new RotatedPillarBlock(p))
                 .properties(p -> p.sound(SoundType.WOOD).mapColor(color).strength(2.0f).ignitedByLava().instrument(NoteBlockInstrument.BASS))
-                .tag(BlockItemTags.LOGS.block(), BlockItemTags.LOGS_THAT_BURN.block(), BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.LOGS, BlockItemTags.LOGS_THAT_BURN)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> {
                     Material barkTexture = prov.blockTexture(bark.get());
                     prov.generateAxisBlock(ctx.get(), barkTexture, barkTexture);
@@ -1350,9 +1346,7 @@ public class TropicraftBlocks {
                         .group("bark")
                         .unlockedBy("has_log", prov.has(Blocks.ACACIA_LOG)) // TODO: What? Why?
                         .save(prov))
-                .item()
-                .tag(BlockItemTags.LOGS.item(), BlockItemTags.LOGS_THAT_BURN.item())
-                .build();
+                .simpleItem();
     }
 
     private static BlockBuilder<MangroveRootsBlock, Registrate> mangroveRoots(String name) {
@@ -1386,22 +1380,19 @@ public class TropicraftBlocks {
                         .add(loot.applyExplosionDecay(block, lootTableItem(Items.STICK)
                                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0f, 2.0f))))
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune(loot), 0.02f, 0.022222223f, 0.025f, 0.033333335f, 0.1f))))))
-                .tag(BlockTags.LEAVES)
-                .item()
-                .tag(ItemTags.LEAVES)
-                .build();
+                .tag(BlockItemTags.LEAVES)
+                .simpleItem();
     }
 
     private static BlockBuilder<PropaguleBlock, Registrate> propagule(String name, TreeGrower tree, String scientificName) {
         return REGISTRATE.block(name, p -> new PropaguleBlock(tree, p))
                 .initialProperties(() -> Blocks.OAK_SAPLING)
-                .tag(BlockItemTags.SAPLINGS.block())
+                .tag(BlockItemTags.SAPLINGS)
                 .blockstate(() -> Models::generatePropagule)
                 .setData(ProviderType.LANG, (ctx, prov) -> prov.addBlockWithTooltip(ctx, scientificName))
                 .item()
                 .properties(p -> p.component(TropicraftDataComponents.HAS_DESCRIPTION, Unit.INSTANCE))
                 .model(() -> Models::generateFlatBlockItem)
-                .tag(BlockItemTags.SAPLINGS.item())
                 .build();
     }
 
@@ -1409,21 +1400,20 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, Block::new)
                 .initialProperties(() -> Blocks.OAK_PLANKS)
                 .properties(p -> p.mapColor(color))
-                .tag(BlockItemTags.PLANKS.block(), BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.PLANKS)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .recipe((ctx, prov) -> prov.planks(log.get(), RecipeCategory.BUILDING_BLOCKS, ctx))
-                .item()
-                .tag(BlockItemTags.PLANKS.item())
-                .build();
+                .simpleItem();
     }
 
     private static BlockBuilder<FenceBlock, Registrate> woodenFence(String name, BlockEntry<? extends Block> block, UnaryOperator<ItemBuilder<BlockItem, BlockBuilder<FenceBlock, Registrate>>> itemFunction) {
         BlockBuilder<FenceBlock, Registrate> builder = REGISTRATE.block(name, FenceBlock::new)
                 .initialProperties(block)
-                .tag(BlockTags.WOODEN_FENCES, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.WOODEN_FENCES)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateFenceBlock(ctx.get(), prov.blockTexture(block.get())))
                 .recipe((ctx, prov) -> prov.fence(DataIngredient.items(block.get()), RecipeCategory.DECORATIONS, ctx, "wooden_fence"));
         return itemFunction.apply(builder.item()
-                .tag(ItemTags.WOODEN_FENCES)
                 .model(() -> (ctx, prov) ->
                         prov.generateWithTemplate(ctx.get(), ModelTemplates.FENCE_INVENTORY, TextureMapping.defaultTexture(block.get()))
                 )
@@ -1433,7 +1423,8 @@ public class TropicraftBlocks {
     private static BlockBuilder<FenceGateBlock, Registrate> fenceGate(String name, BlockEntry<? extends Block> block) {
         return REGISTRATE.block(name, p -> new FenceGateBlock(p, SoundEvents.FENCE_GATE_OPEN, SoundEvents.FENCE_GATE_CLOSE))
                 .initialProperties(block)
-                .tag(BlockTags.FENCE_GATES, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.FENCE_GATES)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateFenceGateBlock(ctx.get(), prov.blockTexture(block.get())))
                 .recipe((ctx, prov) -> prov.fenceGate(DataIngredient.items(block.get()), RecipeCategory.DECORATIONS, ctx, "wooden_fence_gate"))
                 .simpleItem();
@@ -1443,23 +1434,23 @@ public class TropicraftBlocks {
         return REGISTRATE.block(name, p -> new DoorBlock(BlockSetType.OAK, p))
                 .initialProperties(() -> Blocks.OAK_DOOR)
                 .loot((loot, block) -> loot.add(block, createSinglePropConditionTable(loot, block, DoorBlock.HALF, DoubleBlockHalf.LOWER)))
-                .tag(BlockTags.WOODEN_DOORS, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.WOODEN_DOORS)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateDoorBlock(ctx.get(), prov.modBlockTexture(ctx.getName() + "_bottom"), prov.modBlockTexture(ctx.getName() + "_top")))
                 .recipe((ctx, prov) -> prov.door(DataIngredient.items(material.get()), RecipeCategory.DECORATIONS, ctx, "wooden_door"))
                 .item()
                 .defaultModel()
-                .tag(ItemTags.WOODEN_DOORS)
                 .build();
     }
 
     private static BlockBuilder<TrapDoorBlock, Registrate> trapdoor(String name, BlockEntry<? extends Block> material) {
         return REGISTRATE.block(name, p -> new TrapDoorBlock(BlockSetType.OAK, p))
                 .initialProperties(() -> Blocks.OAK_TRAPDOOR)
-                .tag(BlockTags.WOODEN_TRAPDOORS, BlockTags.MINEABLE_WITH_AXE)
+                .tag(BlockItemTags.WOODEN_TRAPDOORS)
+                .tag(BlockTags.MINEABLE_WITH_AXE)
                 .blockstate(() -> (ctx, prov) -> prov.generateTrapdoorBlock(ctx.get(), prov.blockTexture(ctx.get()), true))
                 .recipe((ctx, prov) -> prov.trapDoor(DataIngredient.items(material.get()), RecipeCategory.DECORATIONS, ctx, "wooden_trapdoor"))
                 .item()
-                .tag(ItemTags.WOODEN_TRAPDOORS)
                 .model(() -> (ctx, prov) -> prov.generateBlockItem(ctx.get(), "_bottom"))
                 .build();
     }
